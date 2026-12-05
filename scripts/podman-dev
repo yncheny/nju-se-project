@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+project_dir=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+runtime_dir="$project_dir/.podman-runtime"
+if [ -L "$runtime_dir" ]; then
+    printf '%s\n' "Refusing symlink for Podman runtime directory: $runtime_dir" >&2
+    exit 1
+fi
+
+mkdir -p -m 700 -- "$runtime_dir"
+export XDG_RUNTIME_DIR="$runtime_dir"
+if [ -z "${CONTAINER_HOST:-}" ]; then
+    if [ -S /run/agent/podman.sock ]; then
+        CONTAINER_HOST=unix:///run/agent/podman.sock
+    else
+        CONTAINER_HOST=unix:///run/agent-podman/podman.sock
+    fi
+fi
+exec podman --remote \
+    --url "$CONTAINER_HOST" "$@"

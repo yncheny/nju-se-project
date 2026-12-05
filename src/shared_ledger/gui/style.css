@@ -1,0 +1,16 @@
+body, .q-page { background: #f2f2f7; color: #1c1c1e; }
+.ledger-shell { width: min(100%, 780px); margin: 0 auto; padding: 16px 24px 96px; }
+.ledger-card { width: 100%; border-radius: 18px; box-shadow: none; background: white; }
+.ledger-muted { color: #74747d; }
+.ledger-title { font-size: 24px; font-weight: 700; }
+.ledger-section { font-size: 18px; font-weight: 700; }
+.ledger-hero { font-size: 28px; font-weight: 750; }
+.ledger-tag { background: #fff0df; color: #855018; padding: 3px 8px; border-radius: 8px; }
+.ledger-nav { background: white; color: #74747d; }
+.ledger-nav .chosen { background: #eaf2ff; color: #007aff; border-radius: 12px; }
+.ledger-login { width: min(100%, 380px); margin: min(14vh, 110px) auto 0; }
+.ledger-logo { display: grid; place-items: center; width: 64px; height: 64px;
+  border-radius: 20px; background: #fff0df; color: #74747d; margin: 0 auto; }
+.ledger-consent { flex-wrap: nowrap; gap: 2px; white-space: nowrap; font-size: 12px; }
+.ledger-consent .q-checkbox__label { padding-left: 4px; }
+.ledger-consent .ledger-consent-link { padding: 0 2px; min-height: 28px; font-size: inherit; }
