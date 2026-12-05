@@ -1,0 +1,40 @@
+[project]
+name = "shared-ledger"
+version = "0.1.0"
+description = "A shared bookkeeping system for the software engineering labs."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.15,<2",
+    "argon2-cffi>=25.1,<26",
+    "fastapi>=0.115,<1",
+    "pydantic>=2.11,<3",
+    "psycopg[binary]>=3.2,<4",
+    "sqlalchemy>=2.0,<3",
+    "uvicorn>=0.34,<1",
+    "nicegui>=4.1.0",
+    "httpx>=0.28,<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2,<3",
+    "pytest>=8,<10",
+    "ruff>=0.11,<1",
+]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shared_ledger"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/migrations", "/alembic.ini", "/pyproject.toml", "/README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
